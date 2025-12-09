@@ -1,0 +1,38 @@
+<div class="container">
+<%= form_with(model: loan) do |form| %>
+  <% if loan.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(loan.errors.count, "error") %> prohibited this loan from being saved:</h4>
+      <ul class="mb-0">
+        <% loan.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :user_id, "User", class: "form-label" %>
+    <%= form.collection_select :user_id, User.all, :id, :full_name, { prompt: "Select a User" }, class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :book_id, "Book", class: "form-label" %>
+    <%= form.collection_select :book_id, Book.all, :id, :title, { prompt: "Select a Book" }, class: "form-select" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :loan_date, class: "form-label" %>
+    <%= form.date_field :loan_date, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :return_date, class: "form-label" %>
+    <%= form.date_field :return_date, class: "form-control" %>
+  </div>
+
+  <div class="mt-4">
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>
+</div>

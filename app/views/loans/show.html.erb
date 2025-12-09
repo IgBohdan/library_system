@@ -1,0 +1,17 @@
+<div class="container">
+  <% if notice.present? %>
+    <p class="alert alert-success"><%= notice %></p>
+  <% end %>
+
+  <h1 class="my-4">Loan Details</h1>
+
+  <%= render @loan %>
+
+  <div class="d-flex justify-content-between mb-3">
+    <div>
+      <%= link_to "Edit this loan", edit_loan_path(@loan), class: "btn btn-warning me-2" %>
+      <%= link_to "Back to loans", loans_path, class: "btn btn-secondary" %>
+    </div>
+    <%= button_to "Destroy this loan", @loan, method: :delete, data: { confirm: 'Are you sure you want to delete this loan?' }, class: "btn btn-danger" %>
+  </div>
+</div>

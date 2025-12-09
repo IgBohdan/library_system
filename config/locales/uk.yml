@@ -1,0 +1,8 @@
+uk:
+  hello: "Привіт"
+  layout:
+    home: "Головна"
+    books: "Книги"
+    authors: "Автори"
+    users: "Користувачі"
+    loans: "Видачі"

@@ -1,0 +1,21 @@
+<div id="<%= dom_id loan %>" class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title">Loan Details</h5>
+    <p class="card-text">
+      <strong>User:</strong>
+      <%= link_to loan.user.full_name, loan.user %>
+    </p>
+    <p class="card-text">
+      <strong>Book:</strong>
+      <%= link_to loan.book.title, [loan.book.author, loan.book] %>
+    </p>
+    <p class="card-text">
+      <strong>Loan date:</strong>
+      <%= loan.loan_date %>
+    </p>
+    <p class="card-text">
+      <strong>Return date:</strong>
+      <%= loan.return_date %>
+    </p>
+  </div>
+</div>

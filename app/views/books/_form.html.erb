@@ -1,0 +1,33 @@
+<%= form_with(model: [book.author, book]) do |form| %>
+  <% if book.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(book.errors.count, "error") %> prohibited this book from being saved:</h4>
+      <ul>
+        <% book.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :title, class: "form-label" %>
+    <%= form.text_field :title, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :year, class: "form-label" %>
+    <%= form.number_field :year, class: "form-control" %>
+  </div>
+
+  <% if book.author.present? %>
+    <%= form.hidden_field :author_id, value: book.author_id %>
+  <% else %>
+    <div class="mb-3">
+      <%= form.label :author_id, "Author", class: "form-label" %>
+      <%= form.collection_select :author_id, Author.all, :id, :name, { prompt: "Select an Author" }, class: "form-select" %>
+    </div>
+  <% end %>
+
+  <%= form.submit "Save Book", class: "btn btn-primary" %>
+<% end %>

@@ -1,0 +1,28 @@
+<div class="container">
+  <% if notice.present? %>
+    <p class="alert alert-success"><%= notice %></p>
+  <% end %>
+
+  <% if @author %>
+    <h1 class="my-4">Books by <%= @author.name %></h1>
+  <% else %>
+    <h1 class="my-4">Books</h1>
+  <% end %>
+
+  <div class="mb-3">
+    <% if @author %>
+      <%= link_to "New book for " + @author.name, new_author_book_path(@author), class: "btn btn-primary me-2" %>
+      <%= link_to "Back to " + @author.name, @author, class: "btn btn-secondary" %>
+    <% else %>
+      <%= link_to "New book", new_book_path, class: "btn btn-primary" %>
+    <% end %>
+  </div>
+
+  <div class="row" id="books">
+    <% @books.each do |book| %>
+      <div class="col-md-4 mb-4">
+        <%= render book %>
+      </div>
+    <% end %>
+  </div>
+</div>

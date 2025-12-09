@@ -1,0 +1,22 @@
+<div class="container my-5">
+  <h1 class="mb-4">Опитування</h1>
+
+  <%= form_with url: "/survey", method: :post do |f| %>
+    <div class="mb-3">
+      <%= f.label :name, "Ваше ім'я", class: "form-label" %><br>
+      <%= f.text_field :name, class: "form-control" %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :rating, "Оцініть корисність додатку (1–10)", class: "form-label" %><br>
+      <%= f.number_field :rating, class: "form-control", min: 1, max: 10 %>
+    </div>
+
+    <div class="mb-3">
+      <%= f.label :comment, "Коментар", class: "form-label" %><br>
+      <%= f.text_area :comment, class: "form-control" %>
+    </div>
+
+    <%= f.submit "Надіслати", class: "btn btn-primary mt-3" %>
+  <% end %>
+</div>

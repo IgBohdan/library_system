@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Library System" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Library System">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
+    <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%# Includes all stylesheet files in app/assets/stylesheets %>
+    <%#= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<link
+  href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+  rel="stylesheet">
+  </head>
+
+  <body>
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+  <div class="container">
+    <a class="navbar-brand" href="/">Library</a>
+
+
+    <ul class="navbar-nav">
+<li class="nav-item"><%= link_to t('layout.books'), books_path, class: "nav-link" %></li>
+  <li class="nav-item"><%= link_to t('layout.authors'), authors_path, class: "nav-link" %></li>
+  <li class="nav-item"><%= link_to t('layout.users'), users_path, class: "nav-link" %></li>
+  <li class="nav-item"><%= link_to t('layout.loans'), loans_path, class: "nav-link" %></li>
+</ul>
+<ul class="navbar-nav ms-auto">
+  <% [:uk, :en].each do |loc| %>
+    <li class="nav-item">
+      <%= link_to loc.to_s.upcase, url_for(locale: loc), class: "nav-link" %>
+    </li>
+  <% end %>
+</ul>
+
+      <div class="d-flex">
+        <% if user_signed_in? %>
+          <span class="navbar-text me-3">
+            <%= current_user.email %>
+          </span>
+          <%= button_to "Log out", destroy_user_session_path, method: :delete, data: { turbo: false }, class: "btn btn-outline-light" %>
+        <% else %>
+          <%= link_to "Sign Up", new_user_registration_path, class: "btn btn-outline-light me-2" %>
+          <%= link_to "Login", new_user_session_path, class: "btn btn-outline-light" %>
+        <% end %>
+      </div>
+    </div>
+</nav>
+
+    <div class="container">
+      <% if notice.present? %>
+        <p class="alert alert-success"><%= notice %></p>
+      <% end %>
+      <% if alert.present? %>
+        <p class="alert alert-danger"><%= alert %></p>
+      <% end %>
+    </div>
+
+    <%= yield %>
+  </body>
+</html>

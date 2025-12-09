@@ -1,0 +1,28 @@
+<div class="container">
+<%= form_with(model: author) do |form| %>
+  <% if author.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(author.errors.count, "error") %> prohibited this author from being saved:</h4>
+      <ul class="mb-0">
+        <% author.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="mb-3">
+    <%= form.label :name, class: "form-label" %>
+    <%= form.text_field :name, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :birth_year, class: "form-label" %>
+    <%= form.number_field :birth_year, class: "form-control" %>
+  </div>
+
+  <div class="mt-4">
+    <%= form.submit class: "btn btn-primary" %>
+  </div>
+<% end %>
+</div>
